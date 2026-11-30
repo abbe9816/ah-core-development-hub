@@ -20,7 +20,8 @@ Gemensam instruktionsfil för alla AI-agenter (Codex läser den direkt; Claude C
 ## Hårda regler (kortversion av STUDIO_RULES.md)
 
 - Svara ägaren på svenska, steg för steg.
-- Egen branch per uppgift (`claude/…` eller `codex/…`), PR till `main`, ägaren slår ihop.
+- Egen branch per uppgift (`claude/…` eller `codex/…`), PR till `main`, ägaren slår ihop själv. AI-granskning ersätter inte ägarens beslut.
+- Kontroller i det här repot: filstruktur, länkar, oförändrade originalpromptar och inga hemligheter (TypeScript/lint gäller apprepon, inte hub-dokumentationen).
 - Ändra inte andra repon (Elfönstret, Flowenia, Gymappen) eller Shopify-butiken från en uppgift i det här repot.
 - Inga hemligheter i Git. Inga betalda API-anrop eller automatiska AI-körningar utan godkännande.
 - Ingen publicering till Google Play, App Store eller aktiv Shopify-butik.

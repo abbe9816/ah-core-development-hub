@@ -39,7 +39,7 @@ Statusvärden: **Pågår**, **Planerad**, **Utreds**, **Ingår i annat projekt**
 
 | Projekt | Status | Repository | Originalbeskrivning |
 |---|---|---|---|
-| AH Core Development Hub | Pågår – V0 (detta repo) | abbe9816/ah-core-development-hub | `prompts/dev-hub.md`, `README.md` |
+| AH Core Development Hub | Pågår – V0 under granskning (PR #1) | abbe9816/ah-core-development-hub | `prompts/dev-hub.md`, `README.md` |
 | EVLUNZA (Shopify) | Aktiv butik; temarepo planerat | abbe9816/evlunza-theme (planerat) | `prompts/evlunza/evlunza.md` |
 | AH Core Portfolio & AI Trading System | Planerat – privat först | Ej fastställt | `prompts/trading/ah-core-portfolio-ai-trading.md` |
 | Jarvis | Framtida – integreras efter Hub V1/V2 | Ej fastställt | `prompts/jarvis/jarvis.md` |

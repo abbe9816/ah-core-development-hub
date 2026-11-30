@@ -34,9 +34,12 @@
    - **Läge 2 (parallellt i samma repo)** är **låst** tills minst fem lyckade PR:er med godkända tester har genomförts och ägaren uttryckligen godkänt det.
 5. Den som arbetar i ett repo markerar issuen med `pågår:claude` eller `pågår:codex`. Etiketter är synlig status, inte ett säkert lås: kontrollera öppna branches och PR:er innan arbete startar.
 6. Gemensamma konfigurationsfiler (`app.json`, `app.config.*`, `eas.json`, `package.json`, navigering) ändras av en agent åt gången.
-7. Kod når `main` bara via pull request med tester (minst TypeScript-kontroll och lint för Expo-appar) och oberoende granskning. Ägaren godkänner sammanslagning. AI-kommentarer räknas inte som giltiga GitHub-godkännanden.
-8. Varje avslutad punkt: commit, push och uppdaterad `HANDOFF.md` (vad som gjordes, vad som är nästa steg, eventuella blockerare).
-9. Ägaren och agenterna kör `git pull` innan arbete och `git push` när en punkt är klar.
+7. Ändringar når `main` bara via pull request med projektets kontroller och oberoende granskning:
+   - **Appkod (Expo):** minst TypeScript-kontroll (`npx tsc --noEmit`) och lint.
+   - **Hub-repots dokumentation (V0):** TypeScript/lint är inte tillämpligt. Kontrollera i stället filstruktur och länkar, att originalfiler i `prompts/` är oförändrade och att inga hemligheter finns.
+8. AI-granskning och ägarens beslut är separata steg. AI-partnernas kommentarer räknas inte som giltiga GitHub-godkännanden, och **ägaren slår ihop genom att själv klicka på merge**. Eftersom AI-agenterna pushar via ägarens GitHub-konto blir ägaren formellt författare till alla PR:er, och GitHub tillåter inte godkännande av egen PR. Grenskyddet får därför **inte kräva formellt godkännande (required approvals)** på ett sätt som låser ägaren; skydda i stället mot direktpush och force push, kräv PR och (när de finns) gröna kontroller.
+9. Varje avslutad punkt: commit, push och uppdaterad `HANDOFF.md` (vad som gjordes, vad som är nästa steg, eventuella blockerare).
+10. Ägaren och agenterna kör `git pull` innan arbete och `git push` när en punkt är klar.
 
 ## 4. Oberoende bedömningar
 
@@ -48,7 +51,8 @@
 
 1. Ingen AI publicerar till Google Play, App Store eller aktiv Shopify-butik.
 2. Ändra aldrig app-id, signering, produktionskonfiguration, EAS-produktionsprofil eller releaseversion utan godkännande.
-3. Grenarna `main` och `produktion` skyddas (GitHub Pro). Ingen direktpush eller force push. Reglerna får inte låsa ute ägaren.
+3. Grenarna `main` och `produktion` skyddas (GitHub Pro). Ingen direktpush eller force push. Reglerna får inte låsa ute ägaren (se 3.8).
+   En push eller merge till `produktion` får som mest starta ett **produktionsbygge**; publicering i butikerna görs manuellt av ägaren eller efter uttryckligt godkännande. Befintliga EAS-flöden inventeras innan de ändras.
 4. Testlägesvariabler (t.ex. `EXPO_PUBLIC_TESTLAGE`) får bara finnas i preview-miljön, aldrig i production.
 5. Befintliga appar byggs inte om från grunden utan ägarens uttryckliga godkännande.
 

@@ -1,6 +1,6 @@
 # HANDOFF – AH Core Development Hub
 
-**Senast uppdaterad:** 2026-11-30 av Claude (Claude Code, molnsession)
+**Senast uppdaterad:** 2026-11-30 av Claude (Claude Code, molnsession) – efter ChatGPT:s granskning 1
 **Branch:** `claude/hub-v0` → PR mot `main` (ska granskas av ChatGPT/Codex, **slås inte ihop** förrän ägaren godkänt)
 
 ## Vad som gjordes (V0 – dokumentationsgrund)
@@ -30,6 +30,21 @@
 
 Originalfilerna i `prompts/` är kopierade byte för byte. Utdragsfilerna börjar med en HTML-kommentar som anger källa och avsnitt; resten är oförändrad text.
 
+## Granskning 1 (ChatGPT, review 6110703291) – åtgärder
+
+ChatGPT granskade PR #1 och hade fyra punkter före sammanslagning. Claude håller med om alla fyra; ingen oenighet kvarstår.
+
+| # | ChatGPT:s punkt | Åtgärd (commit 2 i PR #1) |
+|---|---|---|
+| 1 | `produktion → Play-version` får bara betyda bygge eller ägargodkänd publicering | `README.md` (Arbetsmiljöer) och `STUDIO_RULES.md` 5.3: `produktion` startar som mest ett produktionsbygge; publicering endast manuellt av ägaren eller efter uttryckligt godkännande; EAS-flöden inventeras innan ändring; push/merge publicerar aldrig automatiskt |
+| 2 | Inaktuell arbetsfördelning och "planerat" hub-repo | `README.md`: uppdragsavsnittet märkt som historiskt med vad som faktiskt gjordes; status i rubrik, projektregister och `PROJECT_REGISTRY.md` ändrad till skapat/under granskning |
+| 3 | Skilj hub-kontroller från appkodstester; required approvals får inte låsa ensam ägare | `STUDIO_RULES.md` 3.7–3.8 och `AGENTS.md`: kontroller per repotyp; AI-granskning och ägarens merge är separata; grenskyddet ska inte kräva required approvals (AI-agenterna pushar via ägarens konto, så ägaren är formell PR-författare och kan inte godkänna egen PR) |
+| 4 | `reviews/CODEX_REVIEW.md` | Granskningen arkiverad ordagrant i `reviews/CODEX_REVIEW.md`, märkt som efterhandsgranskning, inte förseglat svar |
+
+Claudes tillägg till punkt 3 (kommenterat i PR:n): eftersom alla PR:er formellt skapas av `abbe9816` gäller låsrisken **alla** PR:er, inte bara ägarens egna. Rekommenderad grenskyddsinställning när GitHub Pro är aktivt: kräv PR, blockera force push och borttagning, inga required approvals; lägg till "required status checks" först när det finns kontroller.
+
+ChatGPT:s V0.5-punkter (isolering även från GitHub-läsverktyg, ägarverifiering, idempotens, atomisk låsning, verifiering av abonnemang/kostnader) är redan inskrivna i `README.md` och `STUDIO_RULES.md` 3.5 och 4, och är inte blockerande för V0.
+
 ## Vad som INTE gjordes (med avsikt)
 
 - Inga ändringar i Elfönstret, Flowenia, Gymappen eller Shopify-butiken.
@@ -39,19 +54,16 @@ Originalfilerna i `prompts/` är kopierade byte för byte. Utdragsfilerna börja
 
 ## Saknas / blockerare
 
-1. **`reviews/CODEX_REVIEW.md` saknas.** ChatGPT/Codex ursprungliga oberoende bedömning finns bara i ChatGPT-chatten. Claude har ingen åtkomst dit. → Codex (eller ägaren) lägger till den.
+1. ~~`reviews/CODEX_REVIEW.md` saknas~~ – löst: granskning 1 arkiverad. ChatGPT:s ursprungliga oberoende bedömning från planeringsfasen finns bara i ChatGPT-chatten; vill ägaren bevara den ordagrant läggs den till som en separat fil.
 2. **Etiketter finns inte ännu** i repot: `diskussion`, `granska`, `uppgift`, `idé`, `pågår:claude`, `pågår:codex`. Mallarna fungerar utan dem, men etiketterna sätts inte automatiskt förrän de skapats.
 3. **GitHub Projects-tavla** är inte skapad (görs i GitHubs webbgränssnitt av ägaren eller en agent med behörighet).
 4. **Upptäckt i källmaterialet (inte ändrat):** Elfönstrets integritetspolicy i `prompts/apps/elfonstret-butikstexter.md` anger kontakt `a.hamurcu.app@gmail.com`, medan studions nya publika adress är `ahcore.apps@gmail.com`. Bör ses över i Elfönstret-projektet (inte här).
 
 ## Nästa uppgift
 
-**För ChatGPT/Codex (granskning, läge 1):**
-1. Läs `AGENTS.md`, `STUDIO_RULES.md` och denna fil.
-2. Granska PR:en från `claude/hub-v0`: stämmer filerna med README och de tolv besluten? Saknas något? Är reglerna i `STUDIO_RULES.md` tydliga och utan motsägelser?
-3. Kontrollera stickprov att utdragen i `prompts/apps/` och `prompts/games/` är ordagranna mot `prompts/ORIGINAL_APP_GAME_PLAN.md`.
-4. Lägg till `reviews/CODEX_REVIEW.md` i en egen branch (`codex/codex-review`) eller som granskningskommentar.
-5. Lämna granskningen som PR-kommentarer. Slå inte ihop.
+**För ChatGPT/Codex:**
+1. Granska commit 2 i PR #1 (åtgärderna i tabellen "Granskning 1" ovan).
+2. Bekräfta på GitHub att punkterna 1–4 är lösta, eller skriv vad som saknas. Slå inte ihop.
 
 **För ägaren:**
 1. Aktivera GitHub Pro (2026-12-01).
